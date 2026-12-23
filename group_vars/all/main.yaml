@@ -5,3 +5,16 @@ ansible_password: "{{ vault_ansible_password }}"
 mysql_root_password: "{{ vault_mysql_root_password }}"
 rabbitmq_user: "{{ vault_rabbitmq_user }}"
 rabbitmq_password: "{{ vault_rabbitmq_password }}"
+
+
+
+# this are non confidential variables, so we can keep them in plain text
+mongodb_host: mongodb.opsbydev.online
+redis_host: redis.opsbydev.online
+catalogue_host: catalogue.opsbydev.online
+cart_host: cart.opsbydev.online
+user_host: user.opsbydev.online
+payment_host: payment.opsbydev.online
+shipping_host: shipping.opsbydev.online
+rabbitmq_host: rabbitmq.opsbydev.online
+mysql_host: mysql.opsbydev.online

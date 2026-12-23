@@ -1,0 +1,46 @@
+# - name: application setup  
+#   include_tasks: app-setup.yaml 
+#  include_tasks vs include_role: include_tasks is used to include a task file in the current playbook, 
+#  while include_role is used to include a role in the current playbook.
+
+- name: application setup
+  include_role:
+    name: common
+    tasks_from: app-setup.yaml
+
+- name: nodejs setup
+  include_role:
+    name: common
+    tasks_from: nodejs
+
+- name: systemd setup
+  include_role:
+    name: common
+    tasks_from: systemd-setup
+
+- name: copy mongo repo
+  copy:
+    src: mongo.repo
+    dest: /etc/yum.repos.d/mongo.repo
+
+- name: install mongodb client
+  dnf:
+    name: mongodb-mongosh
+    state: present
+
+- name: check products loaded or not
+  command: mongosh --host "{{ mongodb_host }}" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()'
+  register: product_count
+
+- name: print product_count
+  debug:
+    msg: "{{ product_count }}"
+
+- name: load the products
+  shell: mongosh --host "{{ mongodb_host }}" < /app/db/master-data.js
+  when: product_count.stdout | int == 0
+
+- name: restart application
+  include_role:
+    name: common
+    tasks_from: restart
