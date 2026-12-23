@@ -3,6 +3,10 @@
 #  include_tasks vs include_role: include_tasks is used to include a task file in the current playbook, 
 #  while include_role is used to include a role in the current playbook.
 
+- name: print variables
+  debug:
+    msg: "COURSE: {{ course }}, DURATION: {{ duration }}, TRAINER: {{ trainer }}"
+    
 - name: application setup
   include_role:
     name: common
